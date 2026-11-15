@@ -163,6 +163,17 @@ fun Project.configureTetraNode() {
         from(mainSourceSet.output.resourcesDir)
     }
 
+    // ART resolves class inheritance from the files it is given as --lib. MDG feeds it this module's
+    // compileClasspath, which for a version module contains tetra/mutil but NOT slashblade: those are
+    // declared in :common, and a project dependency does not put a library's classes on the consumer's
+    // compile classpath in a form ART can read as a library. Without them overrides of SlashBlade
+    // methods (SlashBladeModularItem#getName and friends) kept their Mojang names instead of being
+    // remapped to m_7626_ etc., so every other mod's @Inject against those methods failed at load.
+    // Adding :common's compile classpath gives ART the missing supertypes.
+    tasks.named<net.neoforged.moddevgradle.legacyforge.tasks.RemapJar>("reobfJar") {
+        libraries.from(commonSourceSet.compileClasspath)
+    }
+
     registerChangelogTask()
     // Guarded by the publish plugin's own id: when it is listed in the module's plugins {} block it
     // is applied AFTER legacyforge, so configuring its extension from the legacyforge callback would
