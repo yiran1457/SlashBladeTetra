@@ -22,6 +22,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.yiran.sbtetra.api.SchematicRegisterManager;
+import net.yiran.sbtetra.client.SBTSlashEffectRenderers;
 import net.yiran.sbtetra.compat.CompatHandler;
 import net.yiran.sbtetra.craft.SBTIngredientManager;
 import net.yiran.sbtetra.item.ISlashBladeTetra;
@@ -82,6 +83,8 @@ public class SlashBladeTetra {
     public static void clientInit(IEventBus bus) {
         bus.addListener(CompatHandler::clientSetup);
         SlashBladeClientHandler.init(bus);
+
+        bus.addListener(SBTSlashEffectRenderers::onRegisterConsumers);
     }
 
     public static void onBladeStandAttack(LivingHurtEvent event) {

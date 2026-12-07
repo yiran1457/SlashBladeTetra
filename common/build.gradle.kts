@@ -34,7 +34,7 @@ dependencies {
     modImplementation("curse.maven:jei-238222:9298209")
     modCompileOnly("curse.maven:extraholopage-1301292:7021781")
 
-    modImplementation("curse.maven:slashblade-resharped-1022428:8090912")
+    modImplementation("curse.maven:slashblade-resharped-1022428:9864144")
     modImplementation("curse.maven:mysterious-mountain-lib-368098:6955193")
     modImplementation("curse.maven:slashblade-hf-blade-1299888:6917439")
     modImplementation("curse.maven:the-last-smith-306385:6982449")
