@@ -9,6 +9,7 @@ import mezz.jei.api.registration.ISubtypeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import mods.flammpfeil.slashblade.capability.slashblade.ISlashBladeState;
 import mods.flammpfeil.slashblade.item.ItemSlashBlade;
+import mods.flammpfeil.slashblade.registry.SlashBladeItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.yiran.sbtetra.SlashBladeTetra;
@@ -42,6 +43,8 @@ public class SBTPlugin implements IModPlugin {
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
         Util.translation2blade.clear();
+        // 特判无名，不然改造后的无名无法查询配方
+        Util.translation2blade.put("", SlashBladeItems.SLASHBLADE.get().getDefaultInstance());
         Util.translation2modularBlade.clear();
         Util.ingredientManager = jeiRuntime.getIngredientManager();
         this.recipeManagerPlugin.bind(jeiRuntime);
