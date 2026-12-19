@@ -133,14 +133,22 @@ public interface ISlashBladeTetra extends IModularItem, IForgeItem {
         return this.getAllModules(itemStack)
                 .stream()
                 .map((module) -> {
-                    if (Objects.equals(module.getVariantData(itemStack).key, "blade/unnamed")) {
+                    String slot = module.getSlot();
+                    String variantKey = module.getVariantData(itemStack).key;
+                    if ("slashblade/blade".equals(slot) && !variantKey.startsWith("soul_blade/")) {
                         Multimap<Attribute, AttributeModifier> result = ArrayListMultimap.create();
                         result.putAll(module.getAttributeModifiers(itemStack));
                         LazyOptional<ISlashBladeState> state = itemStack.getCapability(ItemSlashBlade.BLADESTATE);
+                        boolean isUnnamed = Objects.equals(variantKey, "blade/unnamed");
                         state.ifPresent((s) -> {
-                            result.put(Attributes.ATTACK_DAMAGE,
-                                    new AttributeModifier(Item.BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", s.getBaseAttackModifier(), AttributeModifier.Operation.ADDITION)
-                            );
+                            float inheritedDamage = isUnnamed
+                                    ? s.getBaseAttackModifier()
+                                    : Math.max(0.0F, s.getBaseAttackModifier() - 4.0F);
+                            if (inheritedDamage > 0.0F) {
+                                result.put(Attributes.ATTACK_DAMAGE,
+                                        new AttributeModifier(Item.BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", inheritedDamage, AttributeModifier.Operation.ADDITION)
+                                );
+                            }
                         });
                         return result;
                     }

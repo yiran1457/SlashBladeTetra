@@ -18,27 +18,33 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.yiran.sbtetra.Config;
-import net.yiran.sbtetra.core.MyBladeRenderState;
 
 public final class SBTSlashEffectRenderers {
 
     private SBTSlashEffectRenderers() {
     }
 
+    public static float getBrightness(int rgb) {
+        int r = (rgb >> 16) & 0xFF;
+        int g = (rgb >> 8) & 0xFF;
+        int b = rgb & 0xFF;
+        return (r * 0.2126f + g * 0.7152f + b * 0.0722f) / 255f;
+    }
+
     /**
      * 暂时因为拔刀剑的发布问题，这个无法使用
      */
-//    public static void onRegisterConsumers(SlashEffectRenderConsumerInitEvent event) {
-//        event.register(new ResourceLocation("slashblade", "slash_effect"),
-//                SBTSlashEffectRenderers::renderSlashEffect);
-//    }
-    //暂用fmlclientsetupevent代替
-    public static void onRegisterConsumers(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            SlashEffectRenderConsumerRegistry.register(new ResourceLocation("slashblade", "slash_effect"),
-                    SBTSlashEffectRenderers::renderSlashEffect);
-        });
+    public static void onRegisterConsumers(SlashEffectRenderConsumerInitEvent event) {
+        event.register(new ResourceLocation("slashblade", "slash_effect"),
+                SBTSlashEffectRenderers::renderSlashEffect);
     }
+    //暂用fmlclientsetupevent代替
+//    public static void onRegisterConsumers(FMLClientSetupEvent event) {
+//        event.enqueueWork(() -> {
+//            SlashEffectRenderConsumerRegistry.register(new ResourceLocation("slashblade", "slash_effect"),
+//                    SBTSlashEffectRenderers::renderSlashEffect);
+//        });
+//    }
 
     private static final ResourceLocation MODEL =
             new ResourceLocation("slashblade", "model/util/slash.obj");
@@ -80,9 +86,12 @@ public final class SBTSlashEffectRenderers {
                 color = 0x555555;
             }
 
-            int alpha = (0xFF & (int) (255.0 * baseAlpha * Config.Client.SlashEffectAlphaMultiplier.get())) << 24;
-            boolean bright = MyBladeRenderState.getBrightness(color)
-                    >= Config.Client.SlashEffectMinLuminance.get().floatValue();
+            double alphaMul = Config.Client.SlashEffectAlphaMultiplier.get();
+            int alpha = Mth.clamp((int) (255.0 * baseAlpha * alphaMul), 0, 255) << 24;
+            float minLum = Config.Client.SlashEffectMinLuminance.get().floatValue();
+            float brightness = getBrightness(color);
+            // 在阈值附近平滑过渡：暗色保留标准混合底色，亮色渐入加法辉光
+            float luminousRatio = minLum <= 0.0F ? 1.0F : Mth.clamp(brightness / minLum, 0.0F, 1.0F);
 
             if (IConcentrationRank.ConcentrationRanks.S.level <= rank.level) {
                 try (MSAutoCloser ignoredInner = MSAutoCloser.pushMatrix(poseStack)) {
@@ -123,12 +132,16 @@ public final class SBTSlashEffectRenderers {
                 poseStack.scale(scale, yscale, scale);
                 Face.setAlphaOverride(Face.alphaOverrideYZZ);
                 Face.setUvOperator(1.0F, 1.0F, 0.0F, -0.35F + progress * -0.15F);
-                BladeRenderState.setCol(color | alpha);
-                if (bright) {
-                    BladeRenderState.renderOverridedLuminous(
-                            ItemStack.EMPTY, model, "base", TEXTURE, poseStack, buffer, packedLight);
-                } else {
+                if (luminousRatio < 1.0F) {
+                    int baseLayerAlpha = Mth.clamp((int) (255.0 * baseAlpha * alphaMul * (1.0F - luminousRatio * 0.5F)), 0, 255) << 24;
+                    BladeRenderState.setCol(color | baseLayerAlpha);
                     BladeRenderState.renderOverrided(
+                            ItemStack.EMPTY, model, "base", TEXTURE, poseStack, buffer, packedLight);
+                }
+                if (luminousRatio > 0.0F) {
+                    int lumAlpha = Mth.clamp((int) (255.0 * baseAlpha * alphaMul * luminousRatio), 0, 255) << 24;
+                    BladeRenderState.setCol(color | lumAlpha);
+                    BladeRenderState.renderOverridedLuminous(
                             ItemStack.EMPTY, model, "base", TEXTURE, poseStack, buffer, packedLight);
                 }
             }

@@ -11,11 +11,31 @@
   "variants": [
     {
       "materials": [
-        "tetra:fibre/",
-        "tetra:skin/",
-        "tetra:fabric/",
-        "tetra:metal/",
-        "tetra:wood/",
+        "tetra:metal/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "scabbard/",
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 0.15,
+          "generic.armor": 0.25
+        },
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.25
+        },
+        "durability": 0.45,
+        "magicCapacity": 1.0,
+        "glyph": {
+          "textureX": 80,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
         "tetra:scale/"
       ],
       "aspects": {
@@ -24,25 +44,124 @@
       "key": "scabbard/",
       "extract": {
         "primaryAttributes": {
-          "generic.attack_damage": 2.1
+          "generic.attack_damage": 0.1,
+          "generic.armor": 0.3
         },
         "secondaryAttributes": {
-          "generic.attack_damage": 0
-        },
-        "tertiaryAttributes": {
-          "generic.attack_damage": -0.5
-        },
-        "primaryEffects": {
-          "RefineStrengthening": 0
+          "generic.armor_toughness": 0.4
         },
         "secondaryEffects": {
-          "RefineStrengthening": -0.3
+          "RefineStrengthening": 0.15
         },
         "tertiaryEffects": {
-          "RefineStrengthening": 1.3
+          "RefineStrengthening": 0.2
         },
-        "durability": 0.5,
-        "magicCapacity": 4.3,
+        "durability": 0.4,
+        "magicCapacity": 1.0,
+        "glyph": {
+          "textureX": 80,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:wood/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "scabbard/",
+      "effects": {
+        "intuit": 1
+      },
+      "extract": {
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.45
+        },
+        "durability": 0.3,
+        "magicCapacity": 1.2,
+        "glyph": {
+          "textureX": 80,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:fibre/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "scabbard/",
+      "extract": {
+        "secondaryEffects": {
+          "soulBladeMapping": [
+            0,
+            0.005
+          ]
+        },
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.3,
+          "soulBladeMapping": [
+            0.3,
+            0
+          ]
+        },
+        "durability": 0.4,
+        "magicCapacity": 1.5,
+        "glyph": {
+          "textureX": 80,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:skin/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "scabbard/",
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 0.08
+        },
+        "primaryEffects": {
+          "stabilizing": 2
+        },
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.25
+        },
+        "durability": 0.35,
+        "magicCapacity": 1.0,
+        "glyph": {
+          "textureX": 80,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:fabric/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "scabbard/",
+      "extract": {
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.25,
+          "workable": 2
+        },
+        "durability": 0.35,
+        "magicCapacity": 1.2,
         "glyph": {
           "textureX": 80,
           "textureY": 0,

@@ -11,10 +11,177 @@
   "variants": [
     {
       "materials": [
-        "tetra:metal/",
-        "tetra:wood/",
-        "tetra:bone/",
-        "tetra:gem/",
+        "tetra:metal/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "soul_blade/",
+      "effects": {
+        "intuit": 1,
+        "soulBladeMapping": [
+          0,
+          0.02
+        ]
+      },
+      "attributes": {
+        "forge:entity_reach": 1,
+        "**generic.attack_damage": -0.8
+      },
+      "extract": {
+        "primaryEffects": {
+          "soulBladeMapping": [
+            0.25,
+            0
+          ]
+        },
+        "secondaryEffects": {
+          "soulBladeMapping": [
+            0,
+            0.01
+          ],
+          "RefineStrengthening": 0.5
+        },
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.2
+        },
+        "durability": 0.4,
+        "magicCapacity": 1.8,
+        "glyph": {
+          "textureX": 16,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:gem/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "soul_blade/",
+      "effects": {
+        "intuit": 1,
+        "soulBladeMapping": [
+          0,
+          0.015
+        ]
+      },
+      "attributes": {
+        "forge:entity_reach": 1,
+        "**generic.attack_damage": -0.8
+      },
+      "extract": {
+        "primaryEffects": {
+          "soulBladeMapping": [
+            0.4,
+            0
+          ]
+        },
+        "secondaryEffects": {
+          "soulBladeMapping": [
+            0,
+            0.008
+          ],
+          "RefineStrengthening": 0.4
+        },
+        "durability": 0.4,
+        "magicCapacity": 1.5,
+        "glyph": {
+          "textureX": 16,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:wood/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "soul_blade/",
+      "effects": {
+        "intuit": 1,
+        "soulBladeMapping": [
+          0,
+          0.02
+        ]
+      },
+      "attributes": {
+        "forge:entity_reach": 1,
+        "**generic.attack_damage": -0.8
+      },
+      "extract": {
+        "primaryEffects": {
+          "soulBladeMapping": [
+            0.15,
+            0
+          ]
+        },
+        "tertiaryEffects": {
+          "soulBladeMapping": [
+            0,
+            0.012
+          ],
+          "RefineStrengthening": 0.6
+        },
+        "durability": 0.35,
+        "magicCapacity": 1.8,
+        "glyph": {
+          "textureX": 16,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:bone/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "soul_blade/",
+      "effects": {
+        "intuit": 1,
+        "soulBladeMapping": [
+          0,
+          0.02
+        ]
+      },
+      "attributes": {
+        "forge:entity_reach": 1,
+        "**generic.attack_damage": -0.8
+      },
+      "extract": {
+        "primaryEffects": {
+          "soulBladeMapping": [
+            0.2,
+            0
+          ]
+        },
+        "tertiaryEffects": {
+          "soulBladeMapping": [
+            0,
+            0.012
+          ],
+          "RefineStrengthening": 0.45
+        },
+        "durability": 0.35,
+        "magicCapacity": 1.8,
+        "glyph": {
+          "textureX": 16,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
         "tetra:stone/"
       ],
       "aspects": {
@@ -23,27 +190,31 @@
       "key": "soul_blade/",
       "effects": {
         "intuit": 1,
-        "soulBladeMapping": [0,0.05]
+        "soulBladeMapping": [
+          0,
+          0.015
+        ]
       },
       "attributes": {
-        "forge:entity_reach":2.5,
-        "**generic.attack_damage": -0.88
+        "forge:entity_reach": 1,
+        "**generic.attack_damage": -0.8
       },
       "extract": {
         "primaryEffects": {
-          "soulBladeMapping": [2.1,0.016],
-          "RefineStrengthening": 1.7
+          "soulBladeMapping": [
+            0.35,
+            0
+          ]
         },
-        "secondaryEffects":{
-          "soulBladeMapping": [3.2,0.0021],
-          "RefineStrengthening": 2.7
+        "secondaryEffects": {
+          "soulBladeMapping": [
+            0,
+            0.006
+          ],
+          "RefineStrengthening": 0.35
         },
-        "tertiaryEffects": {
-          "soulBladeMapping": [1,0.021],
-          "RefineStrengthening": 1.1
-        },
-        "durability": 0.5,
-        "magicCapacity": 4.3,
+        "durability": 0.4,
+        "magicCapacity": 1.5,
         "glyph": {
           "textureX": 16,
           "textureY": 0,

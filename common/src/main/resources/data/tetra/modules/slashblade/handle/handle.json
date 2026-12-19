@@ -11,9 +11,85 @@
   "variants": [
     {
       "materials": [
-        "tetra:metal/",
-        "tetra:wood/",
-        "tetra:bone/",
+        "tetra:metal/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "handle/",
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 0.2,
+          "generic.armor": 0.15
+        },
+        "secondaryEffects": {
+          "RefineStrengthening": 0.3
+        },
+        "durability": 0.35,
+        "magicCapacity": 1.0,
+        "glyph": {
+          "textureX": 0,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:wood/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "handle/",
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 0.1
+        },
+        "tertiaryAttributes": {
+          "slashblade:slashblade_damage": 0.006
+        },
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.3
+        },
+        "durability": 0.3,
+        "magicCapacity": 1.0,
+        "glyph": {
+          "textureX": 0,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:bone/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "handle/",
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 0.15
+        },
+        "primaryEffects": {
+          "criticalStrike": 1.5
+        },
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.25
+        },
+        "durability": 0.3,
+        "magicCapacity": 1.2,
+        "glyph": {
+          "textureX": 0,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
         "tetra:rod/"
       ],
       "aspects": {
@@ -22,25 +98,23 @@
       "key": "handle/",
       "extract": {
         "primaryAttributes": {
-          "generic.attack_damage": 0.5
+          "generic.attack_damage": 0.35
         },
         "secondaryAttributes": {
-          "generic.attack_damage": -0.2
+          "generic.attack_damage": 0.3,
+          "generic.armor": 0.35
         },
         "tertiaryAttributes": {
-          "generic.attack_damage": 1.2
-        },
-        "primaryEffects": {
-          "RefineStrengthening": 0.4
+          "slashblade:slashblade_damage": 0.006
         },
         "secondaryEffects": {
-          "RefineStrengthening": 2.1
+          "RefineStrengthening": 0.45
         },
         "tertiaryEffects": {
-          "RefineStrengthening": -0.5
+          "RefineStrengthening": 0.3
         },
-        "durability": 0.5,
-        "magicCapacity": 4.3,
+        "durability": 0.35,
+        "magicCapacity": 1.0,
         "glyph": {
           "textureX": 0,
           "textureY": 0,

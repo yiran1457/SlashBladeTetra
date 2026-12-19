@@ -8,41 +8,106 @@
   "variants": [
     {
       "materials": [
-        "tetra:gem/",
-        "tetra:bone/",
+        "tetra:gem/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "brittle_blade/",
+      "durabilityMultiplier": 0.6,
+      "effects": {
+        "intuit": 1
+      },
+      "attributes": {
+        "forge:entity_reach": 1
+      },
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 1.25
+        },
+        "secondaryAttributes": {
+          "generic.attack_damage": 0.25
+        },
+        "primaryEffects": {
+          "armorPenetration": 2.5,
+          "criticalStrike": 2
+        },
+        "secondaryEffects": {
+          "criticalStrike": [
+            0,
+            0.05
+          ]
+        },
+        "durability": 0.2,
+        "magicCapacity": 0.5,
+        "glyph": {
+          "textureX": 16,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
         "tetra:stone/"
       ],
       "aspects": {
         "slashblade": 2
       },
       "key": "brittle_blade/",
+      "durabilityMultiplier": 0.6,
+      "effects": {
+        "intuit": 1
+      },
+      "attributes": {
+        "forge:entity_reach": 1
+      },
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 1.05
+        },
+        "secondaryAttributes": {
+          "generic.attack_damage": 0.2
+        },
+        "secondaryEffects": {
+          "stun": 2
+        },
+        "durability": 0.2,
+        "magicCapacity": 0.5,
+        "glyph": {
+          "textureX": 16,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:bone/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "brittle_blade/",
+      "durabilityMultiplier": 0.6,
       "effects": {
         "intuit": 1,
         "bleeding": 1
       },
       "attributes": {
-        "forge:entity_reach":2.5
+        "forge:entity_reach": 1
       },
       "extract": {
         "primaryAttributes": {
-          "generic.attack_damage": 4
-        },
-        "secondaryAttributes": {
-          "generic.attack_damage": 0.1
+          "generic.attack_damage": 1.05
         },
         "tertiaryAttributes": {
-          "generic.attack_damage":2
-        },
-        "primaryEffects": {
-          "RefineStrengthening": 0.9
-        },
-        "secondaryEffects":{
-          "RefineStrengthening": 1.2
+          "generic.attack_damage": 0.25
         },
         "tertiaryEffects": {
-          "RefineStrengthening": 1.6
+          "bleeding": 0.4
         },
-        "durability": -0.2,
+        "durability": 0.2,
         "magicCapacity": 0.5,
         "glyph": {
           "textureX": 16,

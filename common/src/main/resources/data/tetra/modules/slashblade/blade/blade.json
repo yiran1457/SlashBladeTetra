@@ -11,9 +11,7 @@
   "variants": [
     {
       "materials": [
-        "tetra:metal/",
-        "tetra:wood/",
-        "tetra:bone/"
+        "tetra:metal/"
       ],
       "aspects": {
         "slashblade": 2
@@ -23,29 +21,96 @@
         "intuit": 1
       },
       "attributes": {
-        "forge:entity_reach":2.5
+        "forge:entity_reach": 1
       },
       "extract": {
         "primaryAttributes": {
-          "generic.attack_damage": 2
+          "generic.attack_damage": 0.85
         },
         "secondaryAttributes": {
-          "generic.attack_damage": 0.3
-        },
-        "tertiaryAttributes": {
-          "generic.attack_damage": -0.4
+          "generic.attack_damage": 0.1
         },
         "primaryEffects": {
-          "RefineStrengthening": -0.7
+          "armorPenetration": 1.5
         },
-        "secondaryEffects":{
-          "RefineStrengthening": 1.2
+        "secondaryEffects": {
+          "RefineStrengthening": 0.6
         },
         "tertiaryEffects": {
-          "RefineStrengthening": 3.1
+          "RefineStrengthening": 0.2
         },
-        "durability": 0.5,
-        "magicCapacity": 4.3,
+        "durability": 0.4,
+        "magicCapacity": 1.5,
+        "glyph": {
+          "textureX": 16,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:wood/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "blade/",
+      "effects": {
+        "intuit": 1
+      },
+      "attributes": {
+        "forge:entity_reach": 1
+      },
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 0.5
+        },
+        "tertiaryAttributes": {
+          "generic.attack_damage": 0.05
+        },
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.65
+        },
+        "durability": 0.35,
+        "magicCapacity": 1.5,
+        "glyph": {
+          "textureX": 16,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:bone/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "blade/",
+      "effects": {
+        "intuit": 1,
+        "bleeding": 1
+      },
+      "attributes": {
+        "forge:entity_reach": 1
+      },
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 0.7
+        },
+        "tertiaryAttributes": {
+          "generic.attack_damage": 0.1
+        },
+        "primaryEffects": {
+          "criticalStrike": 2
+        },
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.4
+        },
+        "durability": 0.35,
+        "magicCapacity": 1.5,
         "glyph": {
           "textureX": 16,
           "textureY": 0,
@@ -63,7 +128,7 @@
         "intuit": 1
       },
       "attributes": {
-        "forge:entity_reach":2.5
+        "forge:entity_reach": 1
       },
       "glyph": {
         "textureX": 16,

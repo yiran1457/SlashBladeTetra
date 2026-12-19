@@ -6,7 +6,7 @@
         "durability": 3,
         "group": "wrap",
         "attributes": {
-            "generic.attack_speed": 0.05,
+            "slashblade:slashblade_damage": 0.02,
             "**generic.attack_damage": 0.1
         },
         "effects": {
@@ -15,7 +15,7 @@
         },
         "extract": {
             "primaryAttributes": {
-                "generic.attack_speed": 0.01
+                "slashblade:slashblade_damage": 0.01
             },
             "secondaryEffects": {
                 "fierySelf": [ 0, -0.025 ]

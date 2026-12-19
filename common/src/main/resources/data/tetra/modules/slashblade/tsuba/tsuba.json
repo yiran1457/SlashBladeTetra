@@ -11,10 +11,7 @@
   "variants": [
     {
       "materials": [
-        "tetra:metal/",
-        "tetra:gem/",
-        "tetra:bone/",
-        "tetra:wood/"
+        "tetra:metal/"
       ],
       "aspects": {
         "slashblade": 2
@@ -22,25 +19,96 @@
       "key": "tsuba/",
       "extract": {
         "primaryAttributes": {
-          "generic.attack_damage": -0.4
-        },
-        "secondaryAttributes": {
-          "generic.attack_damage": 0.3
-        },
-        "tertiaryAttributes": {
-          "generic.attack_damage": 0.4
-        },
-        "primaryEffects": {
-          "RefineStrengthening": 0.4
+          "generic.attack_damage": 0.1,
+          "generic.armor": 0.35
         },
         "secondaryEffects": {
-          "RefineStrengthening": -0.2
+          "RefineStrengthening": 0.25
+        },
+        "durability": 0.3,
+        "magicCapacity": 1.2,
+        "glyph": {
+          "textureX": 48,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:gem/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "tsuba/",
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 0.12
+        },
+        "primaryEffects": {
+          "criticalStrike": 2
+        },
+        "secondaryEffects": {
+          "RefineStrengthening": 0.2,
+          "criticalStrike": [
+            0,
+            0.05
+          ]
+        },
+        "durability": 0.3,
+        "magicCapacity": 1.2,
+        "glyph": {
+          "textureX": 48,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:bone/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "tsuba/",
+      "effects": {
+        "intuit": 1
+      },
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 0.08
         },
         "tertiaryEffects": {
-          "RefineStrengthening": 2
+          "RefineStrengthening": 0.25
         },
-        "durability": 0.5,
-        "magicCapacity": 4.3,
+        "durability": 0.25,
+        "magicCapacity": 1.2,
+        "glyph": {
+          "textureX": 48,
+          "textureY": 0,
+          "textureLocation": "slashbladetetra:textures/gui/texture.png"
+        }
+      }
+    },
+    {
+      "materials": [
+        "tetra:wood/"
+      ],
+      "aspects": {
+        "slashblade": 2
+      },
+      "key": "tsuba/",
+      "extract": {
+        "tertiaryAttributes": {
+          "slashblade:slashblade_damage": 0.005
+        },
+        "tertiaryEffects": {
+          "RefineStrengthening": 0.25
+        },
+        "durability": 0.25,
+        "magicCapacity": 1.2,
         "glyph": {
           "textureX": 48,
           "textureY": 0,

@@ -8,7 +8,7 @@
     "displayType": "improvement",
     "translation": {
         "primaryAttributes": {
-            "generic.attack_speed": 1
+            "slashblade:slashblade_damage": 1
         },
         "secondaryEffects": {
             "fierySelf": -1

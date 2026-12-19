@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.yiran.sbtetra.Config;
-import net.yiran.sbtetra.core.MyBladeRenderState;
+import net.yiran.sbtetra.client.SBTSlashEffectRenderers;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -25,7 +25,7 @@ public class SummonedSwordRendererMixin<T extends EntityAbstractSummonedSword> {
             int color = entity.getColor() & 16777215;
             int alpha = Config.Client.SummonedSwordAlpha.get() << 24;
 
-            if (MyBladeRenderState.getBrightness(color) >= Config.Client.SlashEffectMinLuminance.get().floatValue()) {
+            if (SBTSlashEffectRenderers.getBrightness(color) >= Config.Client.SlashEffectMinLuminance.get().floatValue()) {
                 // 亮色：加法辉光
                 BladeRenderState.setCol(color | alpha);
                 BladeRenderState.renderOverridedLuminous(stack, model, target, texture, matrixStackIn, bufferIn, packedLightIn);
