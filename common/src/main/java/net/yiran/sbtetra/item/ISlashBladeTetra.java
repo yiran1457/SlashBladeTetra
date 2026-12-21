@@ -71,6 +71,12 @@ public interface ISlashBladeTetra extends IModularItem, IForgeItem {
     }
 
     @Override
+    default void repair(ItemStack itemStack) {
+        this.getItem().setDamage(itemStack, Math.max(0, this.getItem().getDamage(itemStack) - this.getRepairAmount(itemStack)));
+        this.incrementRepairCount(itemStack);
+    }
+
+    @Override
     default void tickProgression(LivingEntity entity, ItemStack itemStack, int multiplier) {
         if (ConfigHandler.moduleProgression.get()) {
             this.tickHoningProgression(entity, itemStack, multiplier);
